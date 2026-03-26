@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloudflared-config
+  namespace: homepage
+data:
+  config.yaml: |
+    tunnel: YOUR_TUNNEL_ID
+    credentials-file: /etc/cloudflared/credentials.json
+    ingress:
+      - hostname: homepage.kubelaba.com
+        service: http://homepage.homepage.svc.cluster.local:3000
+      - hostname: rss.kubelaba.com
+        service: http://rss-widget.homepage.svc.cluster.local:80
+      - service: http_status:404

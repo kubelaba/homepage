@@ -1,0 +1,194 @@
+env:
+  TZ: America/New_York
+  HOMEPAGE_ALLOWED_HOSTS: "homepage.kubelaba.com,localhost,127.0.0.1"
+
+service:
+  main:
+    ports:
+      http:
+        port: 3000
+    type: ClusterIP
+
+ingress:
+  main:
+    enabled: false
+
+persistence:
+  config:
+    enabled: true
+    accessMode: ReadWriteOnce
+    size: 1Gi
+
+config:
+  custom.css: |
+    body, #page_wrapper, main {
+      background-color: #f5f0e8 !important;
+    }
+    #page_wrapper > div, section {
+      background-color: #f5f0e8 !important;
+    }
+    .card, [class*="service-card"], [class*="bookmark"] {
+      background-color: #ffffff !important;
+      border: 1px solid #e2d9cc !important;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+      border-radius: 10px !important;
+    }
+    .card:hover {
+      border-color: #c4b9ac !important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important;
+    }
+    .text-theme-800, .text-theme-900 {
+      color: #1c1917 !important;
+    }
+    .text-theme-500, .text-theme-600 {
+      color: #78716c !important;
+    }
+    .text-theme-300, .text-theme-400 {
+      color: #a8a29e !important;
+    }
+    input[type="text"], input[type="search"] {
+      background-color: #ede8df !important;
+      border-color: #d9d0c4 !important;
+      color: #1c1917 !important;
+    }
+    [class*="service-icon"], [class*="icon"] img {
+      border-radius: 50% !important;
+    }
+
+  settings:
+    title: HomePage
+    theme: light
+    color: stone
+    headerStyle: boxed
+    statusStyle: dot
+    layout:
+      Infrastructure:
+        style: row
+        columns: 4
+      Monitoring & Dev:
+        style: row
+        columns: 4
+      Media & Tools:
+        style: row
+        columns: 5
+      News & Intelligence:
+        style: row
+        columns: 1
+
+  widgets:
+    - greeting:
+        text_size: 2xl
+        text: Welcome
+
+    - datetime:
+        text_size: l
+        format:
+          timeStyle: short
+          dateStyle: long
+          hourCycle: h23
+
+    - openweathermap:
+        label: MD
+        latitude: 39.4045
+        longitude: -76.6024
+        units: imperial
+        provider: openweathermap
+        apiKey: bd5e378503939ddaee76f12ad7a97608
+
+    - search:
+        provider: google
+        focus: false
+        target: _blank
+
+  services:
+    - Infrastructure:
+        - Traefik:
+            icon: traefik.png
+            href: https://traefik.kubelaba.com
+            description: Reverse proxy
+        - Cloudflare:
+            icon: cloudflare.png
+            href: https://dash.cloudflare.com
+            description: DNS & tunnel
+        - Portainer:
+            icon: portainer.png
+            href: https://portainer.kubelaba.com
+            description: Container mgmt
+            siteMonitor: https://portainer.kubelaba.com
+        - Vault:
+            icon: vault.png
+            href: https://vault.kubelaba.com
+            description: Secrets mgmt
+            siteMonitor: https://vault.kubelaba.com
+
+    - Monitoring & Dev:
+        - Grafana:
+            icon: grafana.png
+            href: https://grafana.kubelaba.com
+            description: Dashboards
+            siteMonitor: https://grafana.kubelaba.com
+        - Prometheus:
+            icon: prometheus.png
+            href: https://prometheus.kubelaba.com
+            description: Metrics
+            siteMonitor: https://prometheus.kubelaba.com
+        - Uptime Kuma:
+            icon: uptime-kuma.png
+            href: https://uptime.kubelaba.com
+            description: Status monitoring
+            siteMonitor: https://uptime.kubelaba.com
+        - SonarQube:
+            icon: sonarqube.png
+            href: https://sonar.kubelaba.com
+            description: Code quality
+            siteMonitor: https://sonar.kubelaba.com
+
+    - Media & Tools:
+        - Plex:
+            icon: plex.png
+            href: https://plex.kubelaba.com
+            description: Media server
+            siteMonitor: https://plex.kubelaba.com
+        - Jellyfin:
+            icon: jellyfin.png
+            href: https://jellyfin.kubelaba.com
+            description: Media server
+            siteMonitor: https://jellyfin.kubelaba.com
+        - Linkding:
+            icon: linkding.png
+            href: https://links.kubelaba.com
+            description: Bookmarks
+            siteMonitor: https://links.kubelaba.com
+        - BookStack:
+            icon: bookstack.png
+            href: https://wiki.kubelaba.com
+            description: Wiki
+            siteMonitor: https://wiki.kubelaba.com
+        - FreshRSS:
+            icon: freshrss.png
+            href: https://rss.kubelaba.com
+            description: News reader
+            siteMonitor: https://rss.kubelaba.com
+
+    - News & Intelligence:
+        - Live Feed:
+            icon: mdi-newspaper-variant-outline
+            href: https://rss.kubelaba.com
+            description: Security · DevOps · AI · Outages
+            widget:
+              type: iframe
+              src: https://rss.kubelaba.com
+              classes: h-96
+
+  bookmarks:
+    - Quick Links:
+        - GitHub:
+            - href: https://github.com
+              icon: github.png
+        - Cloudflare Dash:
+            - href: https://dash.cloudflare.com
+              icon: cloudflare.png
+        - AWS Console:
+            - href: https://console.aws.amazon.com
+              icon: aws.png
+

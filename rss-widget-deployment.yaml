@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rss-widget
+  namespace: homepage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rss-widget
+  template:
+    metadata:
+      labels:
+        app: rss-widget
+    spec:
+      containers:
+        - name: node
+          image: node:18-alpine
+          command: ["node", "/app/server.js"]
+          ports:
+            - containerPort: 3000
+          volumeMounts:
+            - name: app
+              mountPath: /app
+      volumes:
+        - name: app
+          configMap:
+            name: rss-widget
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rss-widget
+  namespace: homepage
+spec:
+  selector:
+    app: rss-widget
+  ports:
+    - port: 80
+      targetPort: 3000
+  type: ClusterIP
